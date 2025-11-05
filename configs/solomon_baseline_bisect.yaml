@@ -1,0 +1,31 @@
+# configs/solomon_baseline_bisect.yaml
+paths:
+  out_dir: "results/bisect_baseline"
+
+risk:
+  family: "SRI"
+  eta: 0.2
+  tol: 1.0e-8
+  # 不需要 bounds_backend，反正 baseline 不用区间
+solver:
+  time_limit: 60  # 不限时（要限时就写秒数，如 60）
+rio:
+  enabled: false         # ← 关键：关闭 RIO，强制每次都算精确值
+
+pricing:
+  mode: "espprc"
+  ng_size: 10
+  max_depth: 6
+  cap_labels: 20000
+  cap_per_node: 1000
+  cap_pops: 2000
+  branch_topk: 5
+  time_budget_sec: 2.0
+
+data:
+  solomon_txt: "D:\\PycharmProjects\\vrp-sri-repro\\solomon\\25\\R101.txt"
+  n_customers: 8
+  speed: 1.0
+samples: 16
+max_new: 5
+seed: 42

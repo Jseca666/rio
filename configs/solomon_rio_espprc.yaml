@@ -1,0 +1,51 @@
+solver:
+  time_limit: null
+
+risk:
+  family: "SRI"
+  eta: 0.2
+  tol: 1.0e-8
+  bounds_backend: "hist_numba"    # ← 使用直方图两扫（Numba）
+  hist:
+    B: "auto"                     # 自动按负尾样本数设箱数（≤256）
+    B_local: 0                    # 可选：局部再分箱（0 关闭；如 32/64）
+    warmup: true                  # 首轮预热一次 JIT
+rio:
+  enabled: ture
+  commit_eps: 1.0e-5
+  prune_eps: 1.0e-9
+  refine_gap: 1.0e-3
+
+pricing:
+  mode: "espprc"    # <-- use real ESPPRC pricing
+  ng_size: 5     # NG set size
+  max_depth: 6         # 限路线长度
+  cap_labels: 20000    # 全局标签上限（防爆）
+  cap_per_node: 1000   # 尾节点标签上限
+
+paths:
+  out_dir: "results"
+
+seed: 42
+max_rounds: 8
+max_new: 5
+eps: 1.0e-9
+samples: 16
+
+data:
+  solomon_txt: "D:\\PycharmProjects\\vrp-sri-repro\\solomon\\25\\R101.txt"  # <-- replace with your local path
+  n_customers: 8
+  speed: 1.0
+  round_down: true
+  order_by_id: false
+
+# sampler options
+dist: "two_point"
+lam_arc: [0.1, 0.5]
+lam_dep: [0.1, 0.5]
+round_down_samples: false
+symmetrize: false
+zero_mean: false
+
+# x_eff definition for node j
+xeff_mode: "start_minus_due"  # or 'finish_minus_due'

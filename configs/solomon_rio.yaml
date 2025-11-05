@@ -1,0 +1,43 @@
+solver:
+  time_limit: null
+
+risk:
+  family: "SRI"
+  eta: 0.2
+  tol: 1.0e-8
+
+rio:
+  enabled: true
+  commit_eps: 1.0e-6
+  prune_eps: 1.0e-9
+  refine_gap: 1.0e-3
+
+pricing:
+  ng_size: 20
+
+paths:
+  out_dir: "results"
+
+seed: 42
+max_rounds: 8
+max_new: 8
+eps: 1.0e-9
+samples: 32  # scenarios per arc
+
+data:
+  solomon_txt: "D:\\PycharmProjects\\vrp-sri-repro\\solomon\\25\\R101.txt"  # <-- replace with your local path
+  n_customers: 25
+  speed: 1.0
+  round_down: true
+  order_by_id: false
+
+# sampler options
+dist: "two_point"         # two_point | uniform | triangular | lognormal
+lam_arc: [0.1, 0.5]
+lam_dep: [0.1, 0.5]
+round_down_samples: false
+symmetrize: false
+zero_mean: false
+
+# x_eff definition for node j
+xeff_mode: "start_minus_due"  # or 'finish_minus_due'

@@ -1,0 +1,20 @@
+solver:
+  time_limit: null
+risk:
+  family: SRI
+  eta: 0.2
+  tol: 1.0e-08
+rio:
+  enabled: false
+  commit_eps: 1.0e-06
+  prune_eps: 1.0e-09
+  refine_gap: 0.001
+pricing:
+  ng_size: 20
+paths:
+  out_dir: results
+seed: 42
+max_rounds: 8
+max_new: 8
+eps: 1.0e-09
+samples: 16

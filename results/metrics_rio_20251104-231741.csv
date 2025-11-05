@@ -1,0 +1,2 @@
+instance,eta,tol,algo,t_total,t_pricing,t_risk_eval,n_bisect_calls,avg_bisect_iters,early_commit,early_prune,n_routes_gen,obj_lp
+sample_instance.json,0.2,1e-08,rio,3.3700193999975454,0.0,1.5316721010021865,109600,0.0,0,0,8,80.0

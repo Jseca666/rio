@@ -1,0 +1,37 @@
+# configs/solomon_rio_hist.yaml
+paths:
+  out_dir: "results/rio_hist"
+solver:
+  time_limit: 60  # 不限时（也可以给秒数，比如 60）
+
+risk:
+  family: "SRI"
+  eta: 0.2
+  tol: 1.0e-8
+  bounds_backend: "hist_numba"   # ← 直方图两扫（Numba）
+  hist:
+    B: "auto"                    # 自动按负尾样本数（≤256）
+    B_local: 0                  # 可选第3扫，收紧区间；想更快可设 0
+    warmup: true                 # 首轮预热 JIT
+
+rio:
+  enabled: true                  # ← 关键：开启 RIO
+  commit_eps: 1.0e-4             # 早负阈值（建议 1e-4 ~ 1e-3）
+
+pricing:
+  mode: "espprc"
+  ng_size: 10
+  max_depth: 6
+  cap_labels: 20000
+  cap_per_node: 1000
+  cap_pops: 2000
+  branch_topk: 5
+  time_budget_sec: 2.0
+
+data:
+  solomon_txt: "D:\\PycharmProjects\\vrp-sri-repro\\solomon\\25\\R101.txt"
+  n_customers: 8
+  speed: 1.0
+samples: 16
+max_new: 5
+seed: 42

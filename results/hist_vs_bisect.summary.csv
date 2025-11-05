@@ -1,0 +1,2 @@
+cases,N_median,ub_finite_ratio,cover_rate,gap_rel_p50,gap_rel_p90,t_bounds_avg_ms,t_exact_avg_ms,t_clamped_avg_ms,speedup_vs_exact_avg,cat_inside_ratio,cat_right_ratio,cat_noroot_ratio,ub_inf_right_ratio,plat_uncertain_ratio,not_covered_ratio
+56,64.0,0.8214285714285714,0.0,0.0,0.0,5.657750004112521,0.31409464593577596,0.10225535723813144,3.285331864102634,0.0,0.0,0.0,0.17857142857142858,0.0,1.0
